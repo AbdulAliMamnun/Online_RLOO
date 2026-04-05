@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online_RLOO Demo</title>
+  <style>
+    :root {
+      --bg: #f6f2e8;
+      --panel: #fffdf7;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #d6d3d1;
+      --accent: #0f766e;
+      --accent2: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      background: radial-gradient(circle at top, #fffcf2, var(--bg) 60%);
+      color: var(--ink);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px; }
+    .hero, .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 28px 32px;
+      box-shadow: 0 14px 45px rgba(15, 23, 42, 0.08);
+      margin-bottom: 24px;
+    }
+    h1 { font-size: clamp(3rem, 6vw, 5rem); line-height: 0.94; margin: 0 0 16px; }
+    h2 { font-size: 2.2rem; margin: 0 0 14px; }
+    p { color: var(--muted); font-size: 1.1rem; }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06); }
+    .kicker { font-size: 0.95rem; letter-spacing: 0.03em; color: #475569; text-transform: uppercase; }
+    .metric { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.05; overflow-wrap: anywhere; }
+    .good { color: var(--accent); }
+    .blue { color: var(--accent2); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px 8px; border-bottom: 1px solid #ece7dd; text-align: left; }
+    th { color: #64748b; font-size: 0.95rem; text-transform: uppercase; }
+    img { width: 100%; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+    .charts { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Online RLOO</h1>
+      <p>A compact multilingual online reinforcement-learning demo that samples multiple responses per prompt, scores them in real time, applies leave-one-out advantages, and measures cross-lingual transfer.</p>
+    </section>
+
+    <section class="grid">
+      <div class="card"><div class="kicker">Best method</div><div class="metric">Online RLOO</div><p>Strongest mean reward after online adaptation.</p></div>
+      <div class="card"><div class="kicker">Reward gain</div><div class="metric good">0.4659</div><p>Increase vs frozen baseline.</p></div>
+      <div class="card"><div class="kicker">Win-rate gain</div><div class="metric blue">0.5000</div><p>Higher judged success after adaptation.</p></div>
+      <div class="card"><div class="kicker">Yoruba transfer</div><div class="metric">0.6734</div><p>Held-out low-resource gain without direct optimization.</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>Method Comparison</h2>
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Mean Reward</th><th>Win Rate</th><th>EN</th><th>HI</th><th>YO</th></tr>
+        </thead>
+        <tbody><tr><td>Frozen Baseline</td><td>0.3864</td><td>0.2500</td><td>0.6776</td><td>0.3658</td><td>0.1158</td></tr>
+<tr><td>Best-of-K No Update</td><td>0.7463</td><td>0.5833</td><td>1.0000</td><td>0.6776</td><td>0.5614</td></tr>
+<tr><td>Online RLOO</td><td>0.8523</td><td>0.7500</td><td>0.8838</td><td>0.8838</td><td>0.7892</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="panel charts">
+      <h2>Results</h2>
+      <img src="assets/reward_by_method.svg" alt="Mean reward chart" />
+      <img src="assets/win_rate_by_method.svg" alt="Win rate chart" />
+      <img src="assets/yoruba_transfer.svg" alt="Yoruba transfer chart" />
+    </section>
+  </div>
+</body>
+</html>

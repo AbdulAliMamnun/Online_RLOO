@@ -1,0 +1,24 @@
+seed: 7
+
+data:
+  path: data/aya_online_rloo.jsonl
+  train_languages:
+    - en
+    - hi
+  eval_languages:
+    - en
+    - hi
+    - yo
+
+generation:
+  samples_per_prompt: 4
+  temperature: 0.8
+  max_prompt_examples: 12
+
+alignment:
+  epochs: 3
+  learning_rate: 0.18
+  language_transfer: 0.35
+
+outputs:
+  results_json: docs/latest_results.json

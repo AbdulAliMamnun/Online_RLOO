@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="100%" height="100%" fill="#fffdf7"/>
+  <text x="48" y="64" font-size="38" font-family="Georgia, serif" font-weight="700" fill="#0f172a">Online_RLOO Project Architecture</text>
+  <g font-family="Georgia, serif" font-size="22" fill="#0f172a">
+    <rect x="50" y="120" width="310" height="160" rx="24" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="80" y="165">generation/</text>
+    <text x="80" y="205">dataset.py</text>
+    <text x="80" y="235">rollout.py</text>
+    <text x="80" y="265">sampler.py</text>
+
+    <rect x="445" y="120" width="310" height="160" rx="24" fill="#ecfeff" stroke="#a5f3fc"/>
+    <text x="475" y="165">reward_model/</text>
+    <text x="475" y="205">judge.py</text>
+    <text x="475" y="235">scoring.py</text>
+
+    <rect x="840" y="120" width="310" height="160" rx="24" fill="#f5f3ff" stroke="#d8b4fe"/>
+    <text x="870" y="165">alignment/</text>
+    <text x="870" y="205">rloo.py</text>
+    <text x="870" y="235">trainer.py</text>
+    <text x="870" y="265">lora.py</text>
+
+    <rect x="220" y="410" width="310" height="170" rx="24" fill="#fef3c7" stroke="#fcd34d"/>
+    <text x="250" y="455">eval/</text>
+    <text x="250" y="495">runner.py</text>
+    <text x="250" y="525">metrics.py</text>
+
+    <rect x="650" y="410" width="390" height="190" rx="24" fill="#dcfce7" stroke="#86efac"/>
+    <text x="680" y="455">scripts/</text>
+    <text x="680" y="495">run_online_rloo.py</text>
+    <text x="680" y="525">generate_report.py</text>
+    <text x="680" y="555">generate_charts.py</text>
+    <text x="680" y="585">build_website.py</text>
+  </g>
+  <g stroke="#64748b" stroke-width="4" fill="none">
+    <path d="M360 200 H445"/>
+    <path d="M755 200 H840"/>
+    <path d="M600 280 V350 H375 V410"/>
+    <path d="M995 280 V345 H845 V410"/>
+  </g>
+</svg>
